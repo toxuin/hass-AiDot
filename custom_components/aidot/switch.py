@@ -34,7 +34,7 @@ async def async_setup_entry(
     async_add_entities(
         AidotSwitch(client, device_info)
         for device_info in devices
-        if device_info.get("type") == "switch"
+        if device_info.get("type") in ("switch", "plug")
         and "aesKey" in device_info
         and device_info["aesKey"][0] is not None
     )
